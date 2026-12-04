@@ -10,7 +10,6 @@ interface TrailMediaItem {
   projectId: string;
   projectTitle: string;
   src: string;
-  isVideo: boolean;
 }
 
 interface ActiveCardState {
@@ -20,11 +19,8 @@ interface ActiveCardState {
   tilt: number;
 }
 
-const isYouTubeUrl = (url: string) =>
-  /(?:youtu\.be\/|youtube\.com\/)/i.test(url);
-
-const isVideoFile = (url: string) =>
-  /\.(mp4|webm|ogg)(\?[^#]*)?(#.*)?$/i.test(url);
+const isImageFile = (url: string) =>
+  /\.(webp|jpg|jpeg|png|gif|avif)(\?[^#]*)?(#.*)?$/i.test(url);
 
 const normalizeMediaUrl = (url: string) => {
   const clean = url.split("#")[0].trim();
@@ -37,15 +33,16 @@ function buildCuratedPool(projects: ProjectItem[]): TrailMediaItem[] {
   const pool: TrailMediaItem[] = [];
 
   projects.forEach((project, pIdx) => {
-    const validMedia = project.images
+    // Ambil khusus file gambar statis agar ringan & tidak menarik .mp4 berat atau .pdf
+    const validImages = project.images
       .map((raw) => raw.trim())
-      .filter((raw) => raw.length > 0 && !isYouTubeUrl(raw));
+      .filter((raw) => raw.length > 0 && isImageFile(raw));
 
-    if (validMedia.length === 0) return;
+    if (validImages.length === 0) return;
 
-    // 1 media urutan pertama + 2 media acak dari tiap project
-    const first = validMedia[0];
-    const rest = validMedia.slice(1);
+    // 1 gambar pertama + maksimal 2 gambar acak dari tiap project
+    const first = validImages[0];
+    const rest = validImages.slice(1);
     for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [rest[i], rest[j]] = [rest[j], rest[i]];
@@ -55,18 +52,16 @@ function buildCuratedPool(projects: ProjectItem[]): TrailMediaItem[] {
     const indexLabel = String(pIdx + 1).padStart(2, "0");
 
     selected.forEach((rawUrl) => {
-      const normalized = normalizeMediaUrl(rawUrl);
       pool.push({
         indexLabel,
         projectId: project.id,
         projectTitle: project.sidebarTitle,
-        src: normalized,
-        isVideo: isVideoFile(normalized),
+        src: normalizeMediaUrl(rawUrl),
       });
     });
   });
 
-  // Acak urutan kemunculan antar-project supaya trail terasa organik
+  // Acak urutan kemunculan antar-project
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -87,6 +82,14 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
     () => buildCuratedPool([...designProjects, ...musicProjects]),
     [],
   );
+
+  // Preload semua thumbnail trail di background saat halaman dibuka
+  useEffect(() => {
+    pool.forEach((item) => {
+      const img = new Image();
+      img.src = item.src;
+    });
+  }, [pool]);
 
   const cursorPoolIdxRef = useRef<number>(0);
   const lastSpawnPosRef = useRef<{ x: number; y: number } | null>(null);
@@ -145,7 +148,7 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
       const isMobile = window.innerWidth <= 760;
       const cardWidth = isMobile ? 148 : 228;
       const cardHeight = Math.round(cardWidth * (9 / 16));
-      const tilt = (Math.random() - 0.5) * 7; // -3.5deg s/d +3.5deg
+      const tilt = (Math.random() - 0.5) * 7;
 
       const card = document.createElement("div");
       card.className = "trail-card";
@@ -156,29 +159,16 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
       card.style.opacity = "1";
       card.style.transform = `scale(1) rotate(${tilt}deg)`;
 
-      if (item.isVideo) {
-        const video = document.createElement("video");
-        video.src = item.src;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.autoplay = true;
-        video.preload = "auto";
-        video.className = "trail-card-media";
-        card.appendChild(video);
-        video.play().catch(() => {});
-      } else {
-        const img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.projectTitle;
-        img.draggable = false;
-        img.className = "trail-card-media";
-        card.appendChild(img);
-      }
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.projectTitle;
+      img.draggable = false;
+      img.decoding = "async";
+      img.className = "trail-card-media";
+      card.appendChild(img);
 
       layer.appendChild(card);
 
-      // Batasi maksimal 14 kartu di layar agar performa tetap ringan
       while (layer.childElementCount > 14) {
         const oldest = layer.firstElementChild;
         if (oldest && oldest !== card) {
@@ -188,7 +178,6 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
         }
       }
 
-      // Animasi muncul saja, lalu stay di opacity: 1 selama masih di kursor
       card.animate(
         [
           {
@@ -229,7 +218,6 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
 
       lastInteractionRef.current = now;
 
-      // Jika belum ada kartu aktif di kursor, buat baru
       if (!activeCardRef.current) {
         activeCardRef.current = createActiveCard(x, y);
         lastSpawnPosRef.current = { x, y };
@@ -237,7 +225,6 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
         return;
       }
 
-      // Selalu gerakkan kartu aktif mengikuti posisi kursor
       const current = activeCardRef.current;
       current.el.style.left = `${x - current.width / 2}px`;
       current.el.style.top = `${y - current.height / 2}px`;
@@ -247,10 +234,7 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
       const dist = Math.hypot(x - lastPos.x, y - lastPos.y);
 
       if (dist >= minDistance && now - lastSpawnTimeRef.current > 45) {
-        // Lepas kartu lama di posisi terakhir agar menjadi trail dan fade-out
         releaseCardToTrail(current);
-
-        // Buat kartu baru yang menempel di posisi kursor sekarang
         activeCardRef.current = createActiveCard(x, y);
         lastSpawnPosRef.current = { x, y };
         lastSpawnTimeRef.current = now;
@@ -278,7 +262,6 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
       lastSpawnPosRef.current = null;
     };
 
-    // Ambient trail pelan khusus mobile ketika layar tidak disentuh selama 2.6 detik
     const ambientTimer = window.setInterval(() => {
       if (window.innerWidth > 760) return;
       if (performance.now() - lastInteractionRef.current < 2600) return;
@@ -313,16 +296,13 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
       className="home-artwork home-statement-stage"
       aria-label="Creative statement and interactive archive trail"
     >
-      {/* Bar metadata atas */}
       <div className="statement-topbar">
         <span>ART DIRECTION &amp; BRAND SYSTEMS</span>
         <span>BANDUNG / JAKARTA</span>
       </div>
 
-      {/* Layer tempat munculnya jejak gambar/video */}
       <div ref={trailLayerRef} className="trail-layer" aria-hidden="true" />
 
-      {/* Tipografi Statement Utama */}
       <div className="statement-center">
         <h1 className="statement-headline">
           Unearthing <span className="statement-accent">brand DNA</span> through
@@ -330,7 +310,6 @@ export function CreativeArtwork({ onSelectProject }: CreativeArtworkProps) {
         </h1>
       </div>
 
-      {/* Bar metadata bawah & tombol akses cepat ke project aktif */}
       <div className="statement-bottombar">
         <span className="statement-hint">MOVE CURSOR TO EXPLORE ARCHIVE</span>
 
