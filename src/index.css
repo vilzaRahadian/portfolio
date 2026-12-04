@@ -1,0 +1,1029 @@
+@font-face {
+  font-family: "Geist Mono:Medium";
+  src: url("https://static.figma.com/font/GeistMono_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Geist Mono:SemiBold";
+  src: url("https://static.figma.com/font/GeistMono_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Geist:Bold";
+  src: url("https://static.figma.com/font/Geist_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Geist:ExtraBold";
+  src: url("https://static.figma.com/font/Geist_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Geist:Medium";
+  src: url("https://static.figma.com/font/Geist_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Geist:SemiBold";
+  src: url("https://static.figma.com/font/Geist_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  color: #000000;
+  background: #ffffff;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-shell {
+  display: grid;
+  grid-template-columns: clamp(300px, 27.36vw, 394px) minmax(0, 1fr);
+  width: 100%;
+  min-height: 100dvh;
+  background: #ffffff;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px dashed #000000;
+  padding: 64px 24px 40px 80px;
+  background: #ffffff;
+  z-index: 20;
+}
+
+.sidebar-menu-overlay {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.sidebar-views-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu-btn,
+.mobile-project-drawer {
+  display: none;
+}
+
+.content-scroll-area {
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.name {
+  font-family:
+    "Geist:ExtraBold",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: -1.4px;
+  color: #ff4500;
+  white-space: nowrap;
+}
+
+.name-button {
+  display: block;
+  cursor: pointer;
+  text-align: left;
+}
+
+.about-nav {
+  margin-top: 56px;
+  line-height: normal;
+}
+
+.about-nav button {
+  font-family:
+    "Geist:SemiBold",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  transition: color 120ms ease;
+}
+
+.work-section {
+  line-height: normal;
+}
+
+.design-work {
+  margin-top: 56px;
+}
+
+.music-work {
+  margin-top: 52px;
+}
+
+.work-section h2 {
+  margin-bottom: 20px;
+  font-family:
+    "Geist:SemiBold",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.work-section ul {
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.work-section li {
+  height: 24px;
+  white-space: nowrap;
+}
+
+.work-section button {
+  cursor: pointer;
+  text-align: left;
+  transition: color 120ms ease;
+}
+
+.project-title-shared {
+  display: block;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  will-change: transform;
+}
+
+.about-nav button:hover,
+.about-nav button.is-active,
+.work-section button:hover,
+.work-section button.is-active {
+  color: #ff4500;
+}
+
+.contact {
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.contact a:hover {
+  color: #ff4500;
+}
+
+/* =========================================================
+   PROJECT SIDEBAR VIEW (Desktop)
+   ========================================================= */
+.project-sidebar-view {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 56px;
+  flex: 1;
+}
+
+.back-btn {
+  align-self: flex-start;
+  text-align: left;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 52px;
+  transition: color 120ms ease;
+}
+
+.back-btn:hover {
+  color: #ff4500;
+}
+
+.project-sidebar-content {
+  width: 100%;
+  text-align: left;
+}
+
+.project-sidebar-title {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.project-desc {
+  font-family:
+    "Geist:Medium",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #000000;
+  padding-right: 16px;
+}
+
+.project-meta-table {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 24px;
+  border-collapse: collapse;
+}
+
+.project-meta-table tr {
+  border-top: 1px solid #d9d9d9;
+}
+
+.project-meta-table th {
+  text-align: left;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 10px 16px 10px 0;
+  vertical-align: top;
+  color: #000000;
+  width: 96px;
+}
+
+.project-meta-table td {
+  text-align: left;
+  font-family:
+    "Geist:Medium",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 0;
+  vertical-align: top;
+  color: #000000;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   ABOUT & EXPERIENCE VIEW
+   ========================================================= */
+.resume {
+  width: 100%;
+  padding: 64px 80px 120px 24px;
+  font-family:
+    "Geist:Medium",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 500;
+}
+
+.intro {
+  width: min(880px, 100%);
+  font-size: 24px;
+  line-height: normal;
+  text-wrap: pretty;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(880px, 100%);
+  margin-top: 52px;
+  gap: 10px;
+}
+
+.skills span {
+  border-radius: 99px;
+  padding: 8px 16px;
+  color: #ffffff;
+  background: #ff4500;
+  font-family:
+    "Geist Mono:SemiBold", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.experience-group {
+  margin-top: 76px;
+  width: min(736px, 100%);
+}
+
+.experience-group + .experience-group {
+  margin-top: 24px;
+  padding-top: 56px;
+  border-top: 1px dashed #d9d9d9;
+}
+
+.experience-section-title {
+  font-family:
+    "Geist Mono:SemiBold", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ff4500;
+  margin-bottom: 40px;
+}
+
+.experience-list {
+  margin-top: 0;
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: 193px 193px 85px;
+  grid-template-areas:
+    "company role year"
+    ". copy copy";
+  column-gap: 24px;
+  width: 100%;
+  margin-bottom: 72px;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.company {
+  grid-area: company;
+}
+.role {
+  grid-area: role;
+}
+.year {
+  grid-area: year;
+  white-space: nowrap;
+}
+
+.experience-copy {
+  grid-area: copy;
+  width: min(519px, 100%);
+  margin-top: 40px;
+}
+
+.experience-copy > p + p {
+  margin-top: 20px;
+}
+
+.clients {
+  margin-top: 44px;
+}
+
+.clients h3 {
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   PROJECT GALLERY, VIDEO & PDF MEDIA
+   ========================================================= */
+.project {
+  width: 100%;
+  padding-bottom: 80px;
+}
+
+.project-gallery {
+  width: 100%;
+  padding: 64px 80px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+}
+
+.project-image {
+  display: block;
+  object-fit: cover;
+}
+
+/* Video Native MP4 Silent Loop */
+.project-video-native {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: transparent;
+  border: 0;
+  outline: none;
+  clip-path: inset(1.5px);
+  pointer-events: none;
+}
+
+/* Video Native MP4 dengan Sound & Controls */
+.project-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+  border: 0;
+  outline: none;
+  pointer-events: auto;
+}
+
+/* Video YouTube */
+.project-video-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  pointer-events: auto;
+}
+
+.project-video-wrapper.is-loop {
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: auto;
+}
+
+.project-video-wrapper.is-loop .project-video {
+  pointer-events: none;
+}
+
+/* Deck PDF Embed */
+.project-pdf-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.project-pdf {
+  display: block;
+  width: 100%;
+  height: 82vh;
+  aspect-ratio: auto;
+  border: 1px solid #e0e0e0;
+  background: #f5f5f5;
+}
+
+.project-pdf-link {
+  align-self: flex-end;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  color: #555555;
+  transition: color 120ms ease;
+}
+
+.project-pdf-link:hover {
+  color: #ff4500;
+}
+
+/* =========================================================
+   HOME TYPOGRAPHIC STATEMENT + IMAGE TRAIL
+   ========================================================= */
+.home-artwork {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.home-statement-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px 80px 40px 48px;
+  cursor: crosshair;
+}
+
+.trail-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.trail-card {
+  position: absolute;
+  background: #f4f4f4;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.trail-card-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.statement-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #666666;
+  pointer-events: none;
+}
+
+.statement-center {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  pointer-events: none;
+}
+
+.statement-headline {
+  font-family:
+    "Geist:Bold",
+    "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #000000;
+  text-wrap: balance;
+}
+
+.statement-accent {
+  color: #ff4500;
+}
+
+.statement-bottombar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family:
+    "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.statement-hint {
+  color: #666666;
+  pointer-events: none;
+}
+
+.statement-active-project {
+  text-align: right;
+  color: #000000;
+  transition: color 120ms ease;
+  cursor: pointer;
+}
+
+.statement-active-project:hover {
+  color: #ff4500;
+}
+
+.statement-index {
+  color: #ff4500;
+}
+
+/* =========================================================
+   TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 1180px) {
+  .portfolio-shell {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 48px 20px 36px 40px;
+  }
+  .resume {
+    padding: 48px 40px 96px 24px;
+  }
+  .project-gallery {
+    padding: 48px 40px 0 24px;
+  }
+  .home-statement-stage {
+    padding: 48px 40px 36px 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-shell {
+    display: block;
+  }
+  .content-scroll-area {
+    height: auto;
+    overflow-y: visible;
+  }
+  .name {
+    font-size: 25px;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
+    padding: 0;
+    border: none;
+    z-index: auto;
+  }
+
+  .logo-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 32px 24px;
+    z-index: 60;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 1) 45%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+    transition: background 0.4s ease;
+  }
+
+  .logo-container .name {
+    pointer-events: auto;
+    transition: color 0.4s ease;
+  }
+
+  .logo-container.menu-open,
+  .logo-container.is-home {
+    background: transparent;
+  }
+
+  .logo-container.menu-open .name {
+    color: #ffffff;
+  }
+
+  .sidebar-menu-overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ff4500;
+    z-index: 50;
+    padding: 100px 24px 104px 24px;
+    overflow-y: auto;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .sidebar-menu-overlay.is-open {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .sidebar-menu-overlay * {
+    color: #ffffff !important;
+  }
+
+  .sidebar-menu-overlay .about-nav button:hover,
+  .sidebar-menu-overlay .work-section button:hover,
+  .sidebar-menu-overlay .contact a:hover {
+    color: #ffd0b0 !important;
+  }
+
+  .about-nav {
+    margin-top: 16px;
+  }
+  .design-work {
+    margin-top: 32px;
+  }
+  .music-work {
+    margin-top: 32px;
+  }
+  .work-section h2 {
+    margin-bottom: 16px;
+  }
+  .work-section li {
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+  }
+  .contact {
+    margin-top: 36px;
+    padding-top: 0;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    background: #ff4500;
+    color: #ffffff;
+    font-family:
+      "Geist:Bold",
+      "Geist",
+      -apple-system,
+      sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    z-index: 60;
+    transition:
+      background 0.4s ease,
+      color 0.4s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-menu-btn.is-open {
+    background: #ffffff;
+    color: #ff4500;
+  }
+
+  .mobile-project-drawer {
+    display: block;
+    position: fixed;
+    bottom: 68px;
+    left: 0;
+    width: 100%;
+    background: #161616;
+    color: #ffffff;
+    padding: 18px 24px;
+    z-index: 45;
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .mobile-drawer-title {
+    font-family:
+      "Geist:SemiBold",
+      "Geist",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #ffffff;
+  }
+
+  .mobile-drawer-toggle {
+    flex-shrink: 0;
+    font-family:
+      "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    padding: 4px 0;
+  }
+
+  .mobile-drawer-desc {
+    padding-top: 14px;
+    font-family:
+      "Geist:Medium",
+      "Geist",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.48;
+    color: #f2f2f2;
+    text-wrap: pretty;
+  }
+
+  .resume {
+    padding: 100px 24px 110px 24px;
+  }
+  .intro {
+    font-size: 20px;
+  }
+  .skills {
+    margin-top: 36px;
+  }
+  .skills span {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .experience-group {
+    margin-top: 48px;
+  }
+
+  .experience-group + .experience-group {
+    margin-top: 12px;
+    padding-top: 40px;
+  }
+
+  .experience-section-title {
+    margin-bottom: 28px;
+  }
+
+  .experience {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "company year"
+      "role role"
+      "copy copy";
+    row-gap: 3px;
+    column-gap: 16px;
+    width: 100%;
+    margin-bottom: 52px;
+  }
+
+  .experience .company {
+    font-family:
+      "Geist:SemiBold",
+      "Geist",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-weight: 600;
+    color: #000000;
+  }
+
+  .experience .role {
+    font-size: 14px;
+    color: #555555;
+  }
+
+  .experience .year {
+    font-family:
+      "Geist Mono:Medium", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 13px;
+    color: #555555;
+    align-self: center;
+  }
+
+  .experience-copy {
+    margin-top: 16px;
+    line-height: 1.48;
+  }
+
+  .experience-copy > p + p {
+    margin-top: 14px;
+  }
+
+  .clients {
+    margin-top: 24px;
+  }
+
+  .project {
+    padding-bottom: 240px;
+  }
+  .project-gallery {
+    padding: 96px 24px 0 24px;
+    gap: 16px;
+  }
+
+  .project-pdf {
+    height: 65vh;
+  }
+
+  .home-statement-stage {
+    padding: 92px 24px 92px 24px;
+    touch-action: none;
+  }
+
+  .statement-topbar {
+    font-size: 11px;
+  }
+
+  .statement-headline {
+    font-size: clamp(26px, 7.6vw, 36px);
+  }
+
+  .statement-bottombar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .statement-hint {
+    display: none;
+  }
+
+  .statement-active-project {
+    text-align: left;
+  }
+}
+
+.view {
+  animation: view-in 300ms ease-in-out;
+}
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view,
+  .sidebar-menu-overlay,
+  .logo-container .name,
+  .mobile-menu-btn {
+    transition: none;
+    animation: none;
+  }
+}
