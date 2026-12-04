@@ -210,8 +210,8 @@ export const designProjects: ProjectItem[] = [
       "images/ice/13.mp4",
     ],
     year: "2022",
-    client: "",
-    discipline: "",
+    client: "PT Djarum Tbk",
+    discipline: "Brand Identity\nMotion Graphic\nBrand Strategy",
   },
   {
     id: "tekra",
@@ -301,8 +301,9 @@ export const designProjects: ProjectItem[] = [
       "images/feelguud/20.webp",
     ],
     year: "2025",
-    client: "",
-    discipline: "",
+    client: "UPartners",
+    discipline:
+      "Brand Identity\nPackaging Design\nCollateral Design\nBrand Strategy\nMotion Graphic",
   },
   {
     id: "connecticity",
@@ -328,8 +329,8 @@ export const designProjects: ProjectItem[] = [
       "images/connecticity/14.webp",
     ],
     year: "2021",
-    client: "",
-    discipline: "",
+    client: "Kreasi Jabar",
+    discipline: "Brand Identity\nCollateral Design\nMotion Graphic",
   },
   {
     id: "katakita",
@@ -360,8 +361,8 @@ export const designProjects: ProjectItem[] = [
       "images/katakita/19.webp",
     ],
     year: "2024",
-    client: "",
-    discipline: "",
+    client: "Kata Kita",
+    discipline: "Brand Identity\nCollateral Design\nMotion Graphic\nWeb Design",
   },
   // {
   //   id: "fibe-mini",
@@ -394,9 +395,9 @@ export const designProjects: ProjectItem[] = [
       "images/kelaskreasi/09.webp",
       "images/kelaskreasi/10.webp",
     ],
-    year: "2024",
-    client: "",
-    discipline: "",
+    year: "2020",
+    client: "Kreasi Jabar",
+    discipline: "Brand Identity\nCollateral Design",
   },
 ];
 
@@ -420,9 +421,9 @@ export const musicProjects: ProjectItem[] = [
       "images/deathless/08.webp",
       "images/deathless/09.webp",
     ],
-    year: "",
-    client: "",
-    discipline: "",
+    year: "2020",
+    client: "Deathless",
+    discipline: "Brand Identity\nMotion Graphic\nShow Direction",
   },
   {
     id: "modular-garage-4",
@@ -441,9 +442,9 @@ export const musicProjects: ProjectItem[] = [
       "images/modular-garage/06.webp",
       "images/modular-garage/07.webp",
     ],
-    year: "",
-    client: "",
-    discipline: "",
+    year: "2020",
+    client: "Indomodular",
+    discipline: "Brand Identity\nMotion Graphic\nShow Direction",
   },
   {
     id: "jirapah",
@@ -453,9 +454,9 @@ export const musicProjects: ProjectItem[] = [
     description:
       "Mapping a sonic journey between the outer cosmos and inner self, this presentation deck framed Jirapah's first full-album Planetarium showcase in Bandung as a collective meditation in sound. Rather than treating the event pitch as a purely transactional sponsorship proposal, we translated the atmospheric depth of the record and the historic resonance of Laswi Heritage into a contemplative visual narrative. Balancing structured editorial clarity with introspective, celestial undertones, the deck articulated Reckoner Experience's human-centered ethos, uniting spatial acoustics, artist curation, and partnership value into an emotionally compelling invitation.",
     images: ["images/jirapah/01.pdf"],
-    year: "",
+    year: "2025",
     client: "",
-    discipline: "",
+    discipline: "Deck Design\nPitch Strategy\nVisual Storytelling",
   },
   {
     id: "bap",
@@ -465,9 +466,9 @@ export const musicProjects: ProjectItem[] = [
     description:
       "Framing BAP.'s deeply personal m. album tiga as an open diary and living time capsule, this presentation deck envisioned an intimate showcase in Bandung as an immersive journey through memory and sound. Rather than treating the event as a conventional gig, we translated the raw, collage-like vulnerability of Kareem's songwriting into a multi-sensory visual narrative, pairing grounded grotesk letterforms with organic, hand-drawn script to mirror the tension between structural rigor and emotional honesty. Bridging pre-stage art exhibitions on suspended filtration fabric with synchronized stage projections, social campaigns, and local merchandise collaborations, the system unified Reckoner Experience's comeback around a singular, resonant story.",
     images: ["images/bap/01.pdf"],
-    year: "",
+    year: "2025",
     client: "",
-    discipline: "",
+    discipline: "Deck Design\nPitch Strategy\nVisual Storytelling",
   },
   {
     id: "sigmun",
@@ -477,9 +478,9 @@ export const musicProjects: ProjectItem[] = [
     description:
       "Marking a decade since the release of Sigmun's landmark debut album Crimson Eyes, this presentation deck reimagined an anniversary concert in Bandung as a ceremonial ritual of darkness and light. Rather than framing the milestone through simple nostalgia, we translated the record's heavy, psychedelic weight and mystical introspection into a stark visual language, pairing condensed grotesk letterforms with repeating typographic mantras and sharp monochrome-and-crimson contrast. Bridging a corridor art exhibition on suspended filtration fabric with a spoken-word invocation, contemporary dance, and synchronized stage projections, the system unified Reckoner Experience's vision into an immersive, multi-sensory showcase.",
     images: ["images/sigmun/01.pdf"],
-    year: "",
+    year: "2025",
     client: "",
-    discipline: "",
+    discipline: "Deck Design\nPitch Strategy\nVisual Storytelling",
   },
   {
     id: "white-chorus-x-rekah",
@@ -489,9 +490,9 @@ export const musicProjects: ProjectItem[] = [
     description:
       "Capturing the volatile collision of anxious electro-pop and raw post-hardcore catharsis, this presentation deck envisioned White Chorus and Rekah's \"Setengah Mati\" intimate showcase in Jakarta as a visceral study in emotional vulnerability. Rather than softening the friction between two contrasting sonic worlds, we translated the EP's themes of existential tension and quiet surrender into a stark, high-contrast editorial language. Framed around the close-knit architecture of Krapela and Reckoner Experience's human-centered curation, the deck unified spatial layouts, lighting direction, and partnership storytelling into an urgent, unvarnished invitation.",
     images: ["images/whitechorus/01.pdf"],
-    year: "",
+    year: "2025",
     client: "",
-    discipline: "",
+    discipline: "Deck Design\nPitch Strategy\nVisual Storytelling",
   },
   {
     id: "smallspace",
@@ -510,8 +511,9 @@ export const musicProjects: ProjectItem[] = [
       "https://youtu.be/j1LbeCCubfQ?si=lSU5hZrlIgmz2XUN",
       "https://youtu.be/C6UwBG_hbMs?si=tPsOv0Ynlv93_DZj",
     ],
-    year: "",
+    year: "2020 — 2021",
     client: "",
-    discipline: "",
+    discipline:
+      "Brand Strategy\nShow Direction\nVisual Storytelling\nSet Design",
   },
 ];
